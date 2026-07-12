@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Curiosos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">💡 Datos Curiosos</div>
+        <div class="dropdown">
+            <button onclick="toggleMenu()" class="dropbtn">Menú ☰</button>
+            <div id="myDropdown" class="dropdown-content">
+                <a href="#" onclick="goHome()">Home</a>
+                <a href="#" onclick="openAbout()">About Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- GRAN HOME CON ANIMACIÓN DE ENTRADA -->
+    <section class="home-hero" id="home-section">
+        <div class="hero-content">
+            <h1>¡Bienvenidos a Datos Curiosos!</h1>
+            <p>El rincón de internet diseñado para iluminar tu mente con secretos fascinantes del universo, la ciencia y la naturaleza.</p>
+            <button class="btn-start" onclick="scrollToGenerator()">Comenzar a Explorar 🚀</button>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL: PANEL DE DATOS -->
+    <main id="generator-section">
+        <div class="card">
+            <svg class="bulb-icon" id="bulb" viewBox="0 0 24 24">
+                <path d="M12,2A7,7 0 0,0 5,9C5,11.38 6.08,13.5 7.78,14.93C8.5,15.54 9,16.44 9,17.41V19A2,2 0 0,0 11,21H13A2,2 0 0,0 15,19V17.41C15,16.44 15.5,15.54 16.22,14.93C17.92,13.5 19,11.38 19,9A7,7 0 0,0 12,2M11,23H13V24H11V23M10,22H14V23H10V22Z" />
+            </svg>
+
+            <br>
+            <button class="btn-generator" onclick="generateFact()">¿Sabías que...? 🤔</button>
+
+            <section class="fact-section">
+                <p id="fact-text">¡Haz clic en el botón de arriba para generar un dato curioso!</p>
+            </section>
+
+            <!-- SISTEMA DE PUNTUACIÓN DE UN SOLO VOTO -->
+            <div class="rating-section" id="rating-container">
+                <button class="vote-btn btn-like" id="like-btn" onclick="vote('like')">👍 <span id="like-count">0</span></button>
+                <button class="vote-btn btn-dislike" id="dislike-btn" onclick="vote('dislike')">👎 <span id="dislike-count">0</span></button>
+            </div>
+
+            <!-- PANEL INTERACTIVO DE COMENTARIOS -->
+            <div class="comments-section" id="comments-container">
+                <h3>Comentarios de la comunidad:</h3>
+                <div class="comments-list" id="comments-list">
+                    <!-- Los comentarios se insertan aquí vía JS -->
+                </div>
+                <div class="comment-form">
+                    <input type="text" id="comment-input" placeholder="Escribe tu opinión sobre este dato...">
+                    <button onclick="addComment()">Enviar 💬</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCIÓN DE APORTACIONES (SOBRE EL FOOTER) -->
+    <section class="user-contribution">
+        <div class="contribution-card">
+            <h3>¿Te sabes un dato curioso?</h3>
+            <p>Escríbelo aquí abajo para agregarlo a la enciclopedia interactiva de esta sesión.</p>
+            <div class="contribution-form">
+                <textarea id="user-fact-input" rows="3" placeholder="Ejemplo: Las mariposas saborean con las patas..."></textarea>
+                <br>
+                <button class="btn-submit-fact" onclick="addUserFact()">Agregar a la colección 💡</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CON DATOS DE LA PÁGINA -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>💡 Datos Curiosos S.A.</strong> - Expandiendo el conocimiento.</p>
+            <p>Desarrollado de forma responsiva con HTML, CSS estructural y JavaScript nativo.</p>
+            <p>Total de curiosidades disponibles: <span id="total-facts-counter">75</span></p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE ABOUT US -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <h2>Acerca de Nosotros</h2>
+            <br>
+            <p>Somos apasionados por el aprendizaje y la curiosidad. Esta página fue creada para ofrecerte píldoras de conocimiento rápidas, divertidas y aptas para toda la familia. ¡Nunca te acuestes sin saber algo nuevo!</p>
+            <button class="close-btn" onclick="closeAbout()">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
